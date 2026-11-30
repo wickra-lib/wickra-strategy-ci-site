@@ -31,3 +31,5 @@ provide. It has no telemetry and makes no network calls of its own.
 ## Contact
 
 Questions about privacy: **[support@wickra.org](mailto:support@wickra.org)**.
+
+The project-wide privacy policy of the Wickra ecosystem is on [wickra.org/privacy](https://wickra.org/privacy).

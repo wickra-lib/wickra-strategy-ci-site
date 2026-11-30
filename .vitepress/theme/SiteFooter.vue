@@ -50,6 +50,8 @@ const updated = computed(() => {
       <a href="/security">Security</a>
       <span class="wk-sep">·</span>
       <a href="/privacy">Privacy</a>
+      <span class="wk-sep">·</span>
+      <a href="https://wickra.org/about">About Wickra</a>
     </p>
   </footer>
 </template>

@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { applySeo, productSite, sitemapItems } from './seo'
 
 // JSON-LD structured data (Organization + SoftwareApplication) so search
 // engines and LLM crawlers can resolve the product's entity, ownership, and
@@ -27,24 +28,28 @@ const structuredData = {
       operatingSystem: 'Windows, macOS, Linux, WebAssembly',
       programmingLanguage: ['Rust', 'Python', 'JavaScript', 'WebAssembly', 'C', 'C++', 'C#', 'Go', 'Java', 'R'],
       description:
-        "Jest for trading strategies: golden-pin a strategy's backtest report, catch regressions in CI, and property-test it against fuzzed market data — in ten languages, plus a reusable GitHub Action.",
+        'Jest for trading strategies: golden-pin a backtest report, catch regressions in CI and property-test it against fuzzed market data, in ten languages.',
       license: 'https://github.com/wickra-lib/wickra-strategy-ci#license',
       publisher: { '@id': 'https://strategy-ci.wickra.org/#organization' },
     },
   ],
 }
 
+// Per-page canonical, title, description, og/twitter tags and JSON-LD; thin
+// API/security/privacy pages leave the index. See seo.ts.
+const SEO = productSite('https://strategy-ci.wickra.org', 'Wickra Strategy-CI')
+
 export default defineConfig({
   title: 'Wickra Strategy-CI',
   description:
-    "Jest for trading strategies: golden-pin a strategy's backtest report, catch regressions in CI, and property-test it against fuzzed market data — in ten languages, plus a reusable GitHub Action.",
+    'Jest for trading strategies: golden-pin a backtest report, catch regressions in CI and property-test it against fuzzed market data, in ten languages.',
   lang: 'en-US',
   cleanUrls: true,
 
   // Served at the domain root (strategy-ci.wickra.org via Cloudflare Pages).
   base: '/',
 
-  sitemap: { hostname: 'https://strategy-ci.wickra.org' },
+  sitemap: { hostname: 'https://strategy-ci.wickra.org', transformItems: sitemapItems },
 
   // README.md is repo documentation, not a site page — keep it out of the build.
   srcExclude: ['README.md'],
@@ -58,34 +63,24 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Wickra Strategy-CI — pin your strategy, catch the regression' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          'A test runner for trading strategies built on the Wickra core. A test is data, not code: it names a strategy spec, pins the BacktestReport that spec produces, and fails the build when the numbers drift further than the tolerance you set. Properties assert what must hold for any run, and a seeded fuzz axis re-runs the strategy over perturbed data to catch one that only works on a single history.',
-      },
-    ],
-    ['meta', { property: 'og:image', content: 'https://strategy-ci.wickra.org/og-banner.webp' }],
+    ['meta', { property: 'og:image', content: 'https://strategy-ci.wickra.org/og-card.jpg' }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Wickra Strategy-CI — Jest for trading strategies.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://strategy-ci.wickra.org/og-banner.webp' }],
+    ['meta', { name: 'twitter:image', content: 'https://strategy-ci.wickra.org/og-card.jpg' }],
+    ['meta', { name: 'twitter:image:alt', content: 'Wickra Strategy-CI — Jest for trading strategies.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 
-  transformPageData(pageData) {
-    const path = pageData.relativePath.replace(/(?:index)?\.md$/, '')
-    const canonical = `https://strategy-ci.wickra.org/${path}`
-    pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push(
-      ['link', { rel: 'canonical', href: canonical }],
-      ['meta', { property: 'og:url', content: canonical }],
-    )
+  transformPageData(pageData, ctx) {
+    applySeo(pageData, ctx, SEO)
   },
 
   themeConfig: {
     siteTitle: 'Wickra Strategy-CI',
-    logo: { src: '/wickra-mark.svg', alt: 'Wickra Strategy-CI' },
+    logo: { src: '/wickra-mark.svg', alt: 'Wickra Strategy-CI', width: 30, height: 30 },
     logoLink: 'https://wickra.org/',
 
     nav: [
@@ -94,22 +89,22 @@ export default defineConfig({
       {
         text: 'API',
         items: [
-          { text: 'Rust', link: '/api/rust' },
-          { text: 'Python', link: '/api/python' },
-          { text: 'Node', link: '/api/node' },
-          { text: 'WASM', link: '/api/wasm' },
-          { text: 'C', link: '/api/c' },
-          { text: 'C#', link: '/api/csharp' },
-          { text: 'Go', link: '/api/go' },
-          { text: 'Java', link: '/api/java' },
-          { text: 'R', link: '/api/r' },
+          { text: 'Rust API', link: '/api/rust' },
+          { text: 'Python API', link: '/api/python' },
+          { text: 'Node API', link: '/api/node' },
+          { text: 'WASM API', link: '/api/wasm' },
+          { text: 'C API', link: '/api/c' },
+          { text: 'C# API', link: '/api/csharp' },
+          { text: 'Go API', link: '/api/go' },
+          { text: 'Java API', link: '/api/java' },
+          { text: 'R API', link: '/api/r' },
         ],
       },
       { text: 'GitHub', link: 'https://github.com/wickra-lib/wickra-strategy-ci' },
       {
         text: 'Links',
         items: [
-          { text: 'crates.io', link: 'https://crates.io/crates/wickra-strategy-ci' },
+          { text: 'crates.io', link: 'https://crates.io/crates/wickra-strategy-ci-cli' },
           { text: 'PyPI', link: 'https://pypi.org/project/wickra-strategy-ci/' },
           { text: 'npm', link: 'https://www.npmjs.com/package/wickra-strategy-ci' },
           { text: 'NuGet', link: 'https://www.nuget.org/packages/Wickra.StrategyCi' },
@@ -194,15 +189,15 @@ export default defineConfig({
         {
           text: 'Bindings',
           items: [
-            { text: 'Rust', link: '/api/rust' },
-            { text: 'Python', link: '/api/python' },
-            { text: 'Node', link: '/api/node' },
-            { text: 'WASM', link: '/api/wasm' },
-            { text: 'C', link: '/api/c' },
-            { text: 'C#', link: '/api/csharp' },
-            { text: 'Go', link: '/api/go' },
-            { text: 'Java', link: '/api/java' },
-            { text: 'R', link: '/api/r' },
+            { text: 'Rust API', link: '/api/rust' },
+            { text: 'Python API', link: '/api/python' },
+            { text: 'Node API', link: '/api/node' },
+            { text: 'WASM API', link: '/api/wasm' },
+            { text: 'C API', link: '/api/c' },
+            { text: 'C# API', link: '/api/csharp' },
+            { text: 'Go API', link: '/api/go' },
+            { text: 'Java API', link: '/api/java' },
+            { text: 'R API', link: '/api/r' },
           ],
         },
       ],
@@ -218,6 +213,9 @@ export default defineConfig({
   },
 
   markdown: {
+    // No permalink anchor in the H1: its zero-width-space symbol became part of
+    // the heading text that search engines read.
+    anchor: { level: [2, 3, 4, 5, 6] },
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: false,
   },
