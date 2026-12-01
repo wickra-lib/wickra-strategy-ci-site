@@ -5,7 +5,7 @@ boundary. `run_suite` runs a whole corpus, `run_test` runs one, `bless` re-pins 
 golden.
 
 ```bash
-cargo add wickra-strategy-ci
+cargo add wickra-strategy-ci-core
 ```
 
 ```rust

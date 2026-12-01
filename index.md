@@ -4,12 +4,14 @@ title: Wickra Strategy-CI — pin your strategy, catch the regression
 titleTemplate: false
 
 hero:
-  name: "Wickra Strategy-CI"
+  name: "Wickra Strategy-CI "
   text: "Jest for trading strategies."
   tagline: "Golden-pin your strategy's backtest report, catch regressions in CI, and property-test it against fuzzed market data — in ten languages, plus a reusable GitHub Action."
   image:
     src: /wickra-mark.svg
     alt: Wickra Strategy-CI
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -47,7 +49,7 @@ const installTabs = [
   { label: 'CLI',    lang: 'bash', code: 'cargo install wickra-strategy-ci' },
   { label: 'Python', lang: 'bash', code: 'pip install wickra-strategy-ci' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-strategy-ci' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-strategy-ci' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-strategy-ci-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-strategy-ci-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-strategy-ci/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.StrategyCi' },
