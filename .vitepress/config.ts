@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vitepress'
 import { applySeo, productSite, sitemapItems } from './seo'
 
@@ -220,4 +221,15 @@ export default defineConfig({
     lineNumbers: false,
   },
 
+  vite: {
+    resolve: {
+      alias: [
+        // The home page's root as a <main> landmark (theme/HomeMain.vue).
+        {
+          find: /^.*\/VPHome\.vue$/,
+          replacement: fileURLToPath(new URL('./theme/HomeMain.vue', import.meta.url)),
+        },
+      ],
+    },
+  },
 })
