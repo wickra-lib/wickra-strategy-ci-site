@@ -31,7 +31,7 @@ const badges = [
   { alt: 'CodeQL', slug: 'codeql', src: `${PROFILE}/codeql.svg`, href: 'https://github.com/wickra-lib/wickra-strategy-ci/actions/workflows/codeql.yml' },
   { alt: 'codecov', slug: 'codecov', src: `${PROFILE}/codecov.svg`, href: 'https://codecov.io/gh/wickra-lib/wickra-strategy-ci' },
   { alt: 'GitHub release', slug: 'release', src: 'https://img.shields.io/github/v/release/wickra-lib/wickra-strategy-ci?logo=github&color=green', href: 'https://github.com/wickra-lib/wickra-strategy-ci/releases/latest' },
-  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/wickra-strategy-ci.svg?logo=rust&color=orange', href: 'https://crates.io/crates/wickra-strategy-ci' },
+  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/wickra-strategy-ci-cli.svg?logo=rust&color=orange', href: 'https://crates.io/crates/wickra-strategy-ci-cli' },
   { alt: 'PyPI', slug: 'pypi', src: 'https://img.shields.io/pypi/v/wickra-strategy-ci.svg?logo=pypi&color=blue', href: 'https://pypi.org/project/wickra-strategy-ci/' },
   { alt: 'npm', slug: 'npm', src: 'https://img.shields.io/npm/v/wickra-strategy-ci.svg?logo=npm&color=red', href: 'https://www.npmjs.com/package/wickra-strategy-ci' },
   { alt: 'NuGet', slug: 'nuget', src: 'https://img.shields.io/nuget/v/Wickra.StrategyCi.svg?logo=nuget&color=blue', href: 'https://www.nuget.org/packages/Wickra.StrategyCi' },

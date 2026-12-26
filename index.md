@@ -46,7 +46,7 @@ features:
 
 <script setup>
 const installTabs = [
-  { label: 'CLI',    lang: 'bash', code: 'cargo install wickra-strategy-ci' },
+  { label: 'CLI',    lang: 'bash', code: 'cargo install wickra-strategy-ci-cli' },
   { label: 'Python', lang: 'bash', code: 'pip install wickra-strategy-ci' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-strategy-ci' },
   { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-strategy-ci-core' },

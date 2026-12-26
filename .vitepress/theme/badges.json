@@ -29,7 +29,7 @@
   },
   {
     "alt": "crates.io",
-    "href": "https://crates.io/crates/wickra-strategy-ci",
+    "href": "https://crates.io/crates/wickra-strategy-ci-cli",
     "file": "/badges/crates.svg",
     "width": 119,
     "height": 20
