@@ -119,7 +119,7 @@ export default defineConfig({
         ],
       },
       {
-        text: 'v0.2.3',
+        text: 'v0.2.4',
         items: [
           { text: 'Release notes', link: 'https://github.com/wickra-lib/wickra-strategy-ci/releases' },
           { text: 'Changelog', link: 'https://github.com/wickra-lib/wickra-strategy-ci/blob/main/CHANGELOG.md' },
