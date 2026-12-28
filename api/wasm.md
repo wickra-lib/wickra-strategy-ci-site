@@ -5,13 +5,12 @@ A `wasm-bindgen` build of the same core, for the browser or Node. It is compiled
 parallelise — and produces the same bytes, which is the point.
 
 ```bash
-npm install wickra-strategy-ci-wasm
+npm install wickra-strategy-ci-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```js
-import init, { Session, version } from "wickra-strategy-ci-wasm";
-
-await init();
+import { Session, version } from "wickra-strategy-ci-wasm";
 
 const session = new Session();
 const response = JSON.parse(
@@ -21,8 +20,8 @@ const response = JSON.parse(
 console.log(version(), response.passed, "passed");
 ```
 
-For Node, build with `--target nodejs` and `require()` the package instead; no `init()`
-is needed there.
+For Node, build with `--target nodejs` and `require()` the result instead. Only the
+`--target web` build has an `init()` to await before the first call.
 
 ## The boundary
 

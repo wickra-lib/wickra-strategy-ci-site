@@ -3,7 +3,7 @@ title: Benchmarks
 description: How a Wickra Strategy-CI suite scales with test count and dataset size — criterion measurements, reproducible on your own hardware.
 ---
 
-# Benchmarks
+# Wickra Strategy-CI benchmarks
 
 The question a test runner has to answer is not "how fast is one operation" but
 **"can I afford to run this on every pull request?"** So what is measured here is a

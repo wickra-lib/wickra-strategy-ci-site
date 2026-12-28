@@ -5,12 +5,12 @@ boundary. `run_suite` runs a whole corpus, `run_test` runs one, `bless` re-pins 
 golden.
 
 ```bash
-cargo add wickra-strategy-ci
+cargo add wickra-strategy-ci-core
 ```
 
 ```rust
 use std::collections::BTreeMap;
-use strategy_ci_core::{bless, run_suite, run_test, Candle, StrategyTest};
+use wickra_strategy_ci_core::{bless, run_suite, run_test, Candle, StrategyTest};
 
 // A StrategyTest is serde data: the strategy sub-JSON is opaque and forwarded
 // to the wickra-backtest engine untouched.

@@ -29,7 +29,7 @@
   },
   {
     "alt": "crates.io",
-    "href": "https://crates.io/crates/wickra-strategy-ci",
+    "href": "https://crates.io/crates/wickra-strategy-ci-cli",
     "file": "/badges/crates.svg",
     "width": 119,
     "height": 20
@@ -85,7 +85,7 @@
   },
   {
     "alt": "OpenSSF Best Practices",
-    "href": "https://www.bestpractices.dev/",
+    "href": "https://www.bestpractices.dev/projects/18846",
     "file": "/badges/best-practices.svg",
     "width": 204,
     "height": 20

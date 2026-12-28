@@ -22,3 +22,5 @@ especially welcome.
 The full policy — including supported versions — is in
 [SECURITY.md](https://github.com/wickra-lib/wickra-strategy-ci/blob/main/SECURITY.md)
 in the source repository.
+
+The project-wide security policy of the Wickra ecosystem is on [wickra.org/security](https://wickra.org/security).
